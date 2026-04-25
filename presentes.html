@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>João Victor e Raquel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Inter:wght@300;400&family=Libre+Baskerville:wght@400;700&family=Montserrat:wght@100..900&family=Parisienne&family=Playfair+Display:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="presentes.css">
+</head>
+
+<body>
+
+
+
+    <div class="intro">
+        <div class="titulo-logo">Chá de panela</div>
+        <div class="subtitulo">com carinho, nossa lista de presentes</div>
+    </div>
+    <div class="overlay" id="overlay">
+    </div>
+
+
+
+
+
+    <section class="hero">
+        <div>
+            <h1>João Victor & Raquel</h1>
+            <p>Nosso grande dia está chegando</p>
+
+            <div class="decoracao">
+                <div class="linha"></div>
+                <div class="coracao">♥</div>
+                <div class="linha"></div>
+            </div>
+
+            <div class="contagem" id="contador"></div>
+            <section class="topo">
+
+                <p class="Frase">Contagem regressiva para o dia 27.06</p>
+                <div class="contagem">
+                    <div class="tempo">
+                        <span id="dias">00</span>
+                        <small>dias</small>
+                    </div>
+                    <div class="tempo">
+                        <span id="horas">00</span>
+                        <small>horas</small>
+                    </div>
+                    <div class="tempo">
+                        <span id="minutos">00</span>
+                        <small>min</small>
+                    </div>
+                    <div class="tempo">
+                        <span id="segundos">00</span>
+                        <small>seg</small>
+                    </div>
+                </div>
+            </section>
+
+            <a href="confirmacao.html">
+                <button class="botao">Confirmar Presença</button>
+            </a>
+        </div>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script>
+        const dataAlvo = new Date("June 27, 2026 00:00:00").getTime();
+
+        const intervalo = setInterval(() => {
+            const agora = new Date().getTime();
+            const distancia = dataAlvo - agora;
+
+            const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+            const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+            const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
+
+            document.getElementById("dias").innerText = String(dias).padStart(2, '0');
+            document.getElementById("horas").innerText = String(horas).padStart(2, '0');
+            document.getElementById("minutos").innerText = String(minutos).padStart(2, '0');
+            document.getElementById("segundos").innerText = String(segundos).padStart(2, '0');
+
+
+
+            if (distancia < 0) {
+                clearInterval(intervalo);
+                document.querySelector(".caixa-principal").innerHTML = "<div style='font-family: Great Vibes, cursive; font-size: 3rem;'>Chegou o grande dia 💍</div>";
+            }
+        }, 1000);
+    </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- <div class="wrapper">
+
+        <h1 class="content-centralizado">Digite seu nome<span
+                class="dots"><span>.</span><span>.</span><span>.</span></span></h1>
+        <div class="subtitle">Pedimos que confirme o mais rápido que puder, assim que tiver certeza!</div>
+
+        <input type="text" id="nameInput" placeholder="">
+        <ul id="suggestions"></ul>
+
+
+        <div class="buttons" id="actionButtons">
+            <button class="confirm" onclick="confirmPresence()">CONFIRMAR</button>
+            <button class="deny" onclick="denyPresence()">NÃO PODEREI IR</button>
+        </div>
+
+        <div class="message" id="message"></div>
+
+        <div class="success" id="success" style="display:none; margin-top:20px;">
+            <div id="successTitle"
+                style="font-family:'Playfair Display',serif; font-size:48px; color:#2c2c2c; margin-bottom:10px;">
+                Confirmado
+            </div>
+            <div id="successSubtitle" style="font-family:'Libre Baskerville',serif; font-size:16px; color:#6f6f6f;">
+            </div>
+        </div>
+    </div>
+
+    </div> -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- <script>
+        const names = ["Cláudia", "João José", "Claudine Ester", "Cícero", "Benjamim", "Benício", "Joice", "Bruno", "Bianca", "Beatrice", "Natã", "Maria Luiza (Malu)", "Neide", "Maria Vicença", "João Pedro", "Aurineide (pequena)", "Fabiel", "Thaís Aguiar", "Jonathan (Jhon)", "Francisca (Fransquinha)", "Antônio Bastião", "Cristiane", "Cléo", "Leandro", "Iraneide", "Iranir", "Raimunda", "Daniel", "Maria Alice", "Dalton", "Ana Paula Navarro", "Laura", "Lavínia Lorena", "Davi", "Thais Julia", "Thainá Gabriela", "Mirian", "Cláudio", "Alice Gabrielle", "Júlia Batista", "Daniel Batista", "Andréia Batista", "Nícolas", "Almira (Mirinha)", "Felipe", "Maria Eduarda", "Tiago", "Patrícia", "Lemuel", "Samuel", "Receba", "Amanda", "Filipe", "Danierika (Dedeka)", "Mayara", "Henrique", "Jemima", "Matheus", "Jonas", "Maysa", "Carminha", "Vanias", "Whelba", "Paulo Ricardo", "Gerlan", "Hadassa", "Dany", "Gustavo Henrique", "Thomas", "Poliana", "Igor", "Ana Paula", "Amanda", "Gabriel Portela", "David", "Pedro Lucas", "Luana", "Yanni", "Fabiano", "Isaque", "Gabriel Barreto", "Karoline", "Paulo", "Zilvone", "Paulo Júnior", "Vitória", "Carlos", "Nina", "Denise", "Júlio", "Ruan", "Joicy", "Artur", "Iranilda", "Dejair", "Ana Flávia", "Samuel", "Fernanda", "Maicon", "Ana Clara", "Eliel Barros", "Daniele", "Wederson", "Luanda", "Kauhan", "Vitória Sampaio", "Sandy", "Larisse", "Wesli", "Camila", "Lucas"];
+
+        const input = document.getElementById('nameInput');
+        const suggestions = document.getElementById('suggestions');
+        const buttons = document.getElementById('actionButtons');
+        const message = document.getElementById('message');
+
+        let selectedName = null;
+
+        function normalize(text) {
+            return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        }
+
+        input.addEventListener('input', () => {
+            const value = normalize(input.value);
+            suggestions.innerHTML = '';
+            buttons.style.display = 'none';
+            message.style.display = 'none';
+            selectedName = null;
+
+            if (value === '') return;
+
+            const filtered = names.filter(name => normalize(name).startsWith(value)).slice(0, 5);
+
+            if (filtered.length > 0) {
+                filtered.forEach(name => {
+                    const li = document.createElement('li');
+                    li.textContent = name;
+                    li.onclick = () => selectName(name);
+                    suggestions.appendChild(li);
+                });
+            } else {
+                message.textContent = 'Seu nome não está na lista.';
+                message.style.display = 'block';
+            }
+        });
+
+        function selectName(name) {
+            selectedName = name;
+            input.value = name;
+            suggestions.innerHTML = '';
+            buttons.style.display = 'flex';
+        }
+
+        function confirmPresence() {
+            document.querySelector('.wrapper h1').style.display = 'none';
+            document.querySelector('.subtitle').style.display = 'none';
+            input.style.display = 'none';
+            buttons.style.display = 'none';
+            document.getElementById('success').style.display = 'block';
+            document.getElementById('successSubtitle').textContent = selectedName + ', que bom que você vai :)';
+        }
+
+        function denyPresence() {
+            document.querySelector('.wrapper h1').style.display = 'none';
+            document.querySelector('.subtitle').style.display = 'none';
+            input.style.display = 'none';
+            buttons.style.display = 'none';
+            document.getElementById('success').style.display = 'block';
+            document.getElementById('successSubtitle').textContent = selectedName + ', sentiremos sua falta!';
+        }
+    </script> -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <section class="presentes-container">
+        <div class="presentes-grid">
+
+            <div class="card">
+                <img src="img/Air Fryer.png" alt="Air fryer">
+                <h3>Air fryer</h3>
+                <p class="preco">R$ 300,00</p>
+                <button>Ver Detalhes</button>
+            </div>
+
+            <div class="card">
+                <img src="img/Liquidificador.png" alt="Liquidificador">
+                <h3>Liquidificador</h3>
+                <p class="preco">R$ 120,00</p>
+                <button>Ver Detalhes</button>
+            </div>
+
+            <div class="card">
+                <img src="img/Mixer.png" alt="Mixer">
+                <h3>Mixer</h3>
+                <p class="preco">R$ 100,00</p>
+                <button>Ver Detalhes</button>
+            </div>
+
+            <div class="card">
+                <img src="img/Batedeira.png" alt="Batedeira">
+                <h3>Batedeira</h3>
+                <p class="preco">R$ 180,00</p>
+                <button>Ver Detalhes</button>
+            </div>
+
+            <div class="card">
+                <img src="img/Jogo de talheres.png" alt="Jogo de talheres">
+                <h3>Jogo de talheres</h3>
+                <p class="preco">R$ 180,00</p>
+                <button>Ver Detalhes</button>
+            </div>
+
+            <div class="card">
+                <img src="img/Jogo de taças.png" alt="Jogo de copos ou taças">
+                <h3>Jogo de copos ou taças</h3>
+                <p class="preco">R$ 50,00</p>
+                <button>Ver Detalhes</button>
+            </div>
+
+            <div class="card">
+                <img src="img/Jogo de facas de cozinha.png" alt="Jogo de facas de cozinha">
+                <h3>Jogo de facas de cozinha</h3>
+                <p class="preco">R$ 90,00</p>
+                <button>Ver Detalhes</button>
+            </div>
+
+            <div class="card">
+                <img src="img/Tábua de corte - bambu.png" alt="Tábua de corte">
+                <h3>Tábua de corte</h3>
+                <p class="preco">R$ 40,00</p>
+                <button>Ver Detalhes</button>
+            </div>
+
+            <div class="card">
+                <img src="img/Garrafa de café.png" alt="Garrafa de café">
+                <h3>Garrafa de café</h3>
+                <p class="preco">R$ 60,00</p>
+                <button>Ver Detalhes</button>
+            </div>
+
+            <div class="card">
+                <img src="img/Jogo americano - supla.png" alt="Jogo americano">
+                <h3>Jogo americano (suplá)</h3>
+                <p class="preco">R$ 50,00</p>
+                <button>Ver Detalhes</button>
+            </div>
+
+            <div class="card">
+                <img src="img/Sanduicheira.png" alt="Sanduicheira">
+                <h3>Sanduicheira</h3>
+                <p class="preco">R$ 160,00</p>
+                <button>Ver Detalhes</button>
+            </div>
+
+            <div class="card">
+                <img src="img/Peneiras.png" alt="Peneiras e escorredores">
+                <h3>Peneiras e escorredores</h3>
+                <p class="preco">R$ 20,00</p>
+                <button>Ver Detalhes</button>
+            </div>
+
+            <div class="card">
+                <img src="img/Potes de vidro .png" alt="Jogo de potes de vidro">
+                <h3>Jogo de potes de vidro</h3>
+                <p class="preco">R$ 80,00</p>
+                <button>Ver Detalhes</button>
+            </div>
+
+            <div class="card">
+                <img src="img/lixeira para banheiro .png" alt="Lixeiras para banheiro">
+                <h3>Lixeiras para banheiro</h3>
+                <p class="preco">R$ 120,00</p>
+                <button>Ver Detalhes</button>
+            </div>
+
+            <div class="card">
+                <img src="img/Utensilios.png" alt="Utensílios de cozinha em aço">
+                <h3>Utensílios de cozinha em aço</h3>
+                <p class="preco">R$ 70,00</p>
+                <button>Ver Detalhes</button>
+            </div>
+
+            <div class="card">
+                <img src="img/Escorredor.png" alt="Escorredor de louça">
+                <h3>Escorredor de louça</h3>
+                <p class="preco">R$ 60,00</p>
+                <button>Ver Detalhes</button>
+            </div>
+
+            <div class="card">
+                <img src="img/Ralador.png" alt="Ralador">
+                <h3>Ralador</h3>
+                <p class="preco">R$ 20,00</p>
+                <button>Ver Detalhes</button>
+            </div>
+
+            <div class="card">
+                <img src="img/Jarra.png" alt="Jarra de vidro">
+                <h3>Jarra de vidro</h3>
+                <p class="preco">R$ 30,00</p>
+                <button>Ver Detalhes</button>
+            </div>
+
+            <div class="card">
+                <img src="img/Luminaria.png" alt="Luminária e abajures">
+                <h3>Luminária e abajures</h3>
+                <p class="preco">R$ 100,00</p>
+                <button>Ver Detalhes</button>
+            </div>
+
+            <div class="card">
+                <img src="img/Edredom.png" alt="Edredom e cobertores">
+                <h3>Edredom e cobertores</h3>
+                <p class="preco">R$ 100,00</p>
+                <button>Ver Detalhes</button>
+            </div>
+
+            <div class="card">
+                <img src="img/Travesseiros.png" alt="Travesseiros">
+                <h3>Travesseiros</h3>
+                <p class="preco">R$ 50,00</p>
+                <button>Ver Detalhes</button>
+            </div>
+
+            <div class="card">
+                <img src="img/Jogo de cama.png" alt="Jogo de cama">
+                <h3>Jogo de cama</h3>
+                <p class="preco">R$ 150,00</p>
+                <button>Ver Detalhes</button>
+            </div>
+
+            <div class="card">
+                <img src="img/Ferro.png" alt="Ferro de passar">
+                <h3>Ferro de passar roupas</h3>
+                <p class="preco">R$ 90,00</p>
+                <button>Ver Detalhes</button>
+            </div>
+
+            <div class="card">
+                <img src="img/Mesa de passar.png" alt="Mesa de passar">
+                <h3>Mesa de passar roupas</h3>
+                <p class="preco">R$ 150,00</p>
+                <button>Ver Detalhes</button>
+            </div>
+
+            <div class="card">
+                <img src="img/Cesto.png" alt="Cesto de roupas">
+                <h3>Cesto de roupas</h3>
+                <p class="preco">R$ 70,00</p>
+                <button>Ver Detalhes</button>
+            </div>
+
+            <div class="card">
+                <img src="img/Aspirador.png" alt="Aspirador vertical">
+                <h3>Aspirador vertical</h3>
+                <p class="preco">R$ 150,00</p>
+                <button>Ver Detalhes</button>
+            </div>
+
+            <div class="card">
+                <img src="img/Mop.png" alt="Mop">
+                <h3>Mop</h3>
+                <p class="preco">R$ 100,00</p>
+                <button>Ver Detalhes</button>
+            </div>
+
+            <div class="card">
+                <img src="img/Panela.png" alt="Panela de pressão">
+                <h3>Panela de pressão</h3>
+                <p class="preco">R$ 200,00</p>
+                <button>Ver Detalhes</button>
+            </div>
+
+            <div class="card">
+                <img src="img/Formas (1).png" alt="Formas de assar">
+                <h3>Formas de assar</h3>
+                <p class="preco">R$ 50,00</p>
+                <button>Ver Detalhes</button>
+            </div>
+
+            <div class="card">
+                <img src="img/Potes tempero.png" alt="Potes para tempero">
+                <h3>Potes para tempero</h3>
+                <p class="preco">R$ 50,00</p>
+                <button>Ver Detalhes</button>
+            </div>
+
+            <div class="card">
+                <img src="img/Manta.png" alt="Manta de sofá">
+                <h3>Manta de sofá</h3>
+                <p class="preco">R$ 60,00</p>
+                <button>Ver Detalhes</button>
+            </div>
+
+            <div class="card">
+                <img src="img/Tabuleiro.png" alt="Tabuleiros">
+                <h3>Tabuleiros</h3>
+                <p class="preco">R$ 30,00</p>
+                <button>Ver Detalhes</button>
+            </div>
+
+            <div class="card">
+                <img src="img/Boleira.png" alt="Boleira">
+                <h3>Boleira</h3>
+                <p class="preco">R$ 60,00</p>
+                <button>Ver Detalhes</button>
+            </div>
+
+            <div class="card">
+                <img src="img/Chaleira.png" alt="Chaleira">
+                <h3>Chaleira</h3>
+                <p class="preco">R$ 50,00</p>
+                <button>Ver Detalhes</button>
+            </div>
+
+
+        </div>
+    </section>
+</body>
+<footer class="rodape">
+    Chá de panela - Raquel e João Victor
+</footer>
+
+</html>
